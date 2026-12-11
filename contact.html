@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Carter Wirig about go-to-market work and Certified AI Partners.">
+  <title>Contact | Carter Wirig</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="index.html">Carter Wirig</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="about.html">About Me</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="header-action" href="mailto:carter@certifiedaipartners.com">Email me</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <header class="page-intro">
+      <h1>Let’s talk.</h1>
+      <p class="lede">Reach out about a go-to-market project, an AI workflow you want to improve, or something you’re building.</p>
+    </header>
+
+    <section class="contact-links" aria-label="Ways to contact Carter">
+      <article>
+        <h2>Email</h2>
+        <a class="text-link" href="mailto:carter@certifiedaipartners.com">carter@certifiedaipartners.com</a>
+      </article>
+      <article>
+        <h2>LinkedIn</h2>
+        <a class="text-link" href="https://www.linkedin.com/in/carterwirig/" target="_blank" rel="noopener noreferrer">Message me<span class="sr-only"> (new tab)</span></a>
+      </article>
+    </section>
+
+    <details class="form-panel" id="inquiry-form">
+      <summary>Demo inquiry form</summary>
+      <p class="small" id="form-note">Use sample information to try the form. Entries stay in this tab.</p>
+      <form id="demo-form" aria-describedby="form-note">
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Name (required)</label>
+            <input type="text" id="name" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="email">Email (required)</label>
+            <input type="email" id="email" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="team-size">Team size</label>
+            <input type="number" id="team-size" min="1" step="1">
+          </div>
+          <div class="field">
+            <label for="meeting-date">Preferred meeting date</label>
+            <input type="date" id="meeting-date">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="topic">Topic</label>
+          <select id="topic">
+            <option value="">Choose a topic</option>
+            <option value="gtm">Go-to-market</option>
+            <option value="ai">AI implementation</option>
+            <option value="byu">BYU</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+
+        <fieldset>
+          <legend>How would you like to connect?</legend>
+          <div class="choices">
+            <label for="reply-email"><input type="radio" id="reply-email" name="reply" value="email" checked> Email</label>
+            <label for="reply-meeting"><input type="radio" id="reply-meeting" name="reply" value="meeting"> Meet up</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>What are you interested in?</legend>
+          <div class="choices">
+            <label for="interest-demo"><input type="checkbox" id="interest-demo"> An AI demo</label>
+            <label for="interest-collaboration"><input type="checkbox" id="interest-collaboration"> Collaborating</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="message">Message (required)</label>
+          <textarea id="message" rows="5" required></textarea>
+        </div>
+        <button class="button" type="submit">Submit demo</button>
+        <p id="demo-result" class="small" role="status"></p>
+      </form>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>Carter Wirig <span aria-hidden="true">/</span> Provo, Utah</p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/carterwirig/">LinkedIn</a>
+        <a href="https://certifiedaipartners.com/about/">Certified AI Partners</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('demo-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      event.currentTarget.reset();
+      document.getElementById('demo-result').textContent = 'Demo complete. Use the email link above to get in touch.';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate how visitor, lead, and booking rates affect the number of booked calls.">
+  <title>Conversion Calculator | Carter Wirig</title>
+  <style>
+    :root { color-scheme: light; --paper: #f5f1e8; --surface: #fffcf5; --ink: #232d2b; --muted: #4d5b56; --accent: #8c3827; --line: #d7cdc0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 66rem; margin-inline: auto; padding: 1.5rem 1.25rem 3rem; }
+    a { color: var(--accent); text-underline-offset: 0.18em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    header { margin: 2rem 0 1.65rem; }
+    h1, h2 { margin: 0; font-family: Georgia, serif; font-weight: 500; line-height: 1.12; }
+    h1 { font-size: clamp(2.5rem, 7vw, 4.6rem); letter-spacing: -0.045em; }
+    h2 { font-size: 1.65rem; }
+    p { margin: 0.65rem 0 0; }
+    .subhead { max-width: 58ch; color: var(--muted); }
+    .calculator { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+    .panel { padding: 1.25rem; border: 1px solid var(--line); border-radius: 0.35rem; background: var(--surface); }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.1rem; }
+    label { display: block; font-size: 0.9rem; font-weight: 650; }
+    input { display: block; width: 100%; margin-top: 0.35rem; padding: 0.55rem 0.6rem; background: #fff; color: inherit; border: 1px solid #97897c; border-radius: 0.25rem; font: inherit; }
+    button { margin-top: 1rem; padding: 0.58rem 0.8rem; border: 1px solid var(--accent); border-radius: 0.25rem; background: transparent; color: var(--accent); font: inherit; cursor: pointer; }
+    button[type="submit"] { background: var(--accent); color: white; margin-inline-end: 0.4rem; }
+    .comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.1rem 0; }
+    .comparison dt { font-size: 0.87rem; color: var(--muted); }
+    .comparison dd { margin: 0.2rem 0; font-size: 1.7rem; font-weight: 700; overflow-wrap: anywhere; }
+    progress { display: block; width: 100%; accent-color: var(--accent); }
+    .note, .caption { color: var(--muted); font-size: 0.86rem; }
+    .delta { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 0.85rem; font-weight: 650; }
+    @media (max-width: 680px) { .calculator { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 350px) { .fields, .comparison { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="scratch.html">← Back to the booking funnel</a>
+    <header>
+      <h1>Conversion calculator</h1>
+      <p class="subhead">Compare your current and proposed booking rates. Both scenarios use the same traffic and lead rate.</p>
+    </header>
+    <div class="calculator">
+      <form class="panel" id="funnel" aria-labelledby="inputs-title">
+        <h2 id="inputs-title">Funnel inputs</h2>
+        <div class="fields">
+          <label>Monthly visits
+            <input id="visits" type="number" min="0" max="10000000" step="1" value="5000" required>
+          </label>
+          <label>Visit-to-lead rate (%)
+            <input id="lead-rate" type="number" min="0" max="100" step="0.1" value="4" required>
+          </label>
+          <label>Current booking rate (%)
+            <input id="current-rate" type="number" min="0" max="100" step="0.1" value="20" required>
+          </label>
+          <label>Proposed booking rate (%)
+            <input id="proposed-rate" type="number" min="0" max="100" step="0.1" value="30" required>
+          </label>
+        </div>
+        <p class="caption">Booking rates are the share of leads who book a call.</p>
+        <button type="submit">Calculate</button>
+        <button type="reset">Reset example</button>
+      </form>
+
+      <section class="panel" aria-labelledby="results-title">
+        <h2 id="results-title">Estimated monthly results</h2>
+        <dl class="comparison">
+          <div>
+            <dt>Currently booked</dt>
+            <dd><span id="current-count">40</span>
+              <progress id="current-bar" max="100" value="20" aria-label="Current share of leads who book"></progress>
+            </dd>
+          </div>
+          <div>
+            <dt>With proposed rate</dt>
+            <dd><span id="proposed-count">60</span>
+              <progress id="proposed-bar" max="100" value="30" aria-label="Proposed share of leads who book"></progress>
+            </dd>
+          </div>
+        </dl>
+        <p class="note" id="lead-count">200 expected leads per month.</p>
+        <p class="delta" id="difference">20 more booked calls per month.</p>
+        <p role="status" aria-live="polite" id="result-message"></p>
+      </section>
+    </div>
+    <noscript><p>Turn on JavaScript to calculate your own scenario.</p></noscript>
+  </main>
+  <script>
+    const form = document.querySelector('#funnel');
+    const element = (id) => document.getElementById(id);
+    const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+
+    function updateResults(announce = false) {
+      const visits = element('visits').valueAsNumber;
+      const leadRate = element('lead-rate').valueAsNumber;
+      const currentRate = element('current-rate').valueAsNumber;
+      const proposedRate = element('proposed-rate').valueAsNumber;
+      const leads = visits * leadRate / 100;
+      const current = leads * currentRate / 100;
+      const proposed = leads * proposedRate / 100;
+      const difference = Math.round((proposed - current) * 10) / 10;
+
+      element('current-count').textContent = number.format(current);
+      element('proposed-count').textContent = number.format(proposed);
+      element('current-bar').value = currentRate;
+      element('proposed-bar').value = proposedRate;
+      element('lead-count').textContent = `${number.format(leads)} expected leads per month.`;
+      element('difference').textContent = difference === 0
+        ? 'No meaningful change in booked calls at this scale.'
+        : `${number.format(Math.abs(difference))} ${difference > 0 ? 'more' : 'fewer'} booked calls per month.`;
+      element('result-message').textContent = announce
+        ? `Results updated: ${number.format(current)} current, ${number.format(proposed)} proposed.`
+        : '';
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      updateResults(true);
+    });
+    form.addEventListener('reset', () => requestAnimationFrame(() => updateResults(true)));
+    updateResults();
+  </script>
+</body>
+</html>

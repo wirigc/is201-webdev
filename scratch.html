@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How website visits become leads and booked calls, with an interactive Tableau dashboard and a conversion calculator.">
+  <title>How Leads Become Booked Calls | Carter Wirig</title>
+  <link rel="stylesheet" href="scratch.css">
+  <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body>
+  <header class="top" id="top">
+    <div class="wrap top-row">
+      <a class="home-link" href="index.html">Carter Wirig</a>
+      <nav aria-label="Page navigation">
+        <a href="#steps">Funnel steps</a>
+        <a href="#dashboard">Tableau dashboard</a>
+        <a href="funnel-calculator.html">Calculator</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-text">
+        <p class="eyebrow">Marketing &amp; sales</p>
+        <h1 id="title">How leads become booked calls</h1>
+        <p class="intro">A booking funnel starts when someone visits a page and ends when they pick a time to talk. Counting the people at each step helps you see whether to improve the landing page, follow up with more leads, or make it easier to book.</p>
+        <a class="button" href="funnel-calculator.html">Try the conversion calculator</a>
+      </div>
+      <figure class="hero-photo">
+        <img src="caip-briefing.jpg" alt="The Certified AI Partners founders presenting at an executive briefing" width="1920" height="1080">
+        <figcaption>Certified AI Partners at an executive briefing.</figcaption>
+      </figure>
+    </section>
+
+    <section id="steps" class="section" aria-labelledby="steps-title">
+      <h2 id="steps-title">What to count at each step</h2>
+      <div class="steps-panel">
+        <ol class="steps">
+          <li><strong>Visits.</strong> Count how many people reach the landing page in the period you’re measuring.</li>
+          <li><strong>Leads.</strong> Count the visitors who share their contact information or ask to learn more.
+            <ul>
+              <li>Lead rate = leads ÷ visits.</li>
+              <li>Compare visitors and leads from the same campaigns and time window.</li>
+            </ul>
+          </li>
+          <li><strong>Booked calls.</strong> Count leads who choose a time. Booking rate = booked calls ÷ leads.</li>
+        </ol>
+        <aside class="example" aria-labelledby="example-title">
+          <h3 id="example-title">An example</h3>
+          <p>With 5,000 visits, a 4% lead rate produces 200 leads. If 20% of those leads book, expect about 40 calls. Raising the booking rate to 30% produces about 60 calls at the same traffic level.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="video-title">
+      <h2 id="video-title">How to build a marketing funnel</h2>
+      <div class="video-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/_2H7OlHkv1w"
+          title="HubSpot Marketing: How to Build a Marketing Funnel that Actually Works for your Business"
+          loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+      <p class="media-credit">Video by HubSpot Marketing. <a href="https://www.youtube.com/watch?v=_2H7OlHkv1w">Watch on YouTube</a>.</p>
+    </section>
+
+    <section id="dashboard" class="section" aria-labelledby="dashboard-title">
+      <h2 id="dashboard-title">Explore a funnel in Tableau</h2>
+      <p>Hover over the marks to inspect the values at different stages.</p>
+      <div class="tableau-frame" tabindex="0" role="region" aria-label="Scrollable interactive Tableau marketing funnel">
+        <tableau-viz src="https://public.tableau.com/views/MarketingFunnel_0/Marketing"
+          width="960" height="640" toolbar="bottom" hide-tabs></tableau-viz>
+      </div>
+      <p class="media-credit">Visualization by Adam Crahen. <a href="https://public.tableau.com/app/profile/adam.crahen/viz/MarketingFunnel_0/Marketing">Open in Tableau Public</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a href="index.html">Back to portfolio</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
